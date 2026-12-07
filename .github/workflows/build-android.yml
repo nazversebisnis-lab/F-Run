@@ -1,10 +1,10 @@
 
-name: Build F-Run Android APK
+name: Build F-Run APK
 
 on:
   workflow_dispatch:
   push:
-    branches: [ main ]
+    branches: [main]
 
 permissions:
   contents: read
@@ -12,6 +12,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
 
@@ -24,16 +25,27 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - run: npm install
-      - run: npx cap add android
-      - run: npx cap sync android
+      - name: Install dependencies
+        run: npm install
+
+      - name: Prepare website
+        run: |
+          mkdir -p www
+          cp index.html app.js style.css manifest.json icon.svg sw.js www/
+
+      - name: Create Android project
+        run: npx cap add android
+
+      - name: Sync Android
+        run: npx cap sync android
 
       - name: Build APK
         working-directory: android
-        run: chmod +x gradlew && ./gradlew assembleDebug
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
 
       - uses: actions/upload-artifact@v4
         with:
-          name: F-Run-debug-apk
+          name: F-Run-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
-          
