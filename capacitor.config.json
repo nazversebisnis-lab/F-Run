@@ -1,0 +1,7 @@
+
+{
+  "appId": "com.frun.running",
+  "appName": "F-Run",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
